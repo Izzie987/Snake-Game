@@ -32,31 +32,31 @@
     <p>Use arrow keys to move</p>
 
     <script>
-        var canvas = document.getElementById('gameCanvas');
-        var ctx = canvas.getContext('2d');
+        var canvas= document.getElementById('gameCanvas');
+        var ctx= canvas.getContext('2d');
 
-        var snake = [{x: 200, y: 200}];
-        var dx = 0;
-        var dy = 0;
-        var foodX = 0;
-        var foodY = 0;
-        var score = 0;
-        var gameRunning = false;
+        var snake= [{x: 200, y: 200}];
+        var dx= 0;
+        var dy= 0;
+        var foodX= 0;
+        var foodY= 0;
+        var score= 0;
+        var gameRunning= false;
 
         function createFood() {
-            foodX = Math.floor(Math.random() * 20) * 20;
-            foodY = Math.floor(Math.random() * 20) * 20;
+            foodX= Math.floor(Math.random()* 20)* 20;
+            foodY= Math.floor(Math.random()* 20)* 20;
         }
 
         function drawSnake() {
             ctx.fillStyle = 'green';
-            for (var i = 0; i < snake.length; i++) {
+            for (var i= 0; i< snake.length; i++) {
                 ctx.fillRect(snake[i].x, snake[i].y, 20, 20);
             }
         }
 
         function drawFood() {
-            ctx.fillStyle = 'red';
+            ctx.fillStyle= 'red';
             ctx.fillRect(foodX, foodY, 20, 20);
         }
 
@@ -65,12 +65,12 @@
         }
 
         function moveSnake() {
-            var head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            var head= {x: snake[0].x + dx, y: snake[0].y + dy};
             snake.unshift(head);
 
-            if (head.x == foodX && head.y == foodY) {
-                score = score + 10;
-                document.getElementById('score').innerHTML = 'Score: ' + score;
+            if (head.x== foodX && head.y== foodY) {
+                score= score + 10;
+                document.getElementById('score').innerHTML= 'Score: ' + score;
                 createFood();
             } else {
                 snake.pop();
@@ -78,14 +78,14 @@
         }
 
         function checkCollision() {
-            var head = snake[0];
+            var head= snake[0];
             
-            if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
+            if (head.x< 0 || head.x>= 400 || head.y< 0 || head.y>= 400) {
                 return true;
             }
             
-            for (var i = 1; i < snake.length; i++) {
-                if (head.x == snake[i].x && head.y == snake[i].y) {
+            for (var i= 1; i< snake.length; i++) {
+                if (head.x== snake[i].x && head.y== snake[i].y) {
                     return true;
                 }
             }
@@ -95,7 +95,7 @@
         function gameLoop() {
             if (!gameRunning) return;
             
-            if (dx == 0 && dy == 0) {
+            if (dx== 0 && dy== 0) {
                 setTimeout(gameLoop, 100);
                 return;
             }
@@ -104,7 +104,7 @@
             
             if (checkCollision()) {
                 alert('Game Over! Score: ' + score);
-                gameRunning = false;
+                gameRunning= false;
                 return;
             }
             
@@ -117,18 +117,18 @@
 
         function startGame() {
             if (gameRunning) return;
-            gameRunning = true;
+            gameRunning= true;
             createFood();
             gameLoop();
         }
 
         function resetGame() {
-            gameRunning = false;
-            snake = [{x: 200, y: 200}];
-            dx = 0;
-            dy = 0;
-            score = 0;
-            document.getElementById('score').innerHTML = 'Score: 0';
+            gameRunning= false;
+            snake= [{x: 200, y: 200}];
+            dx= 0;
+            dy= 0;
+            score= 0;
+            document.getElementById('score').innerHTML= 'Score: 0';
             clearCanvas();
             drawSnake();
         }
@@ -136,25 +136,23 @@
         document.addEventListener('keydown', function(event) {
             if (!gameRunning) return;
             
-            if (event.key == 'ArrowUp' && dy == 0) {
-                dx = 0;
-                dy = -20;
+            if (event.key== 'ArrowUp' && dy== 0) {
+                dx= 0;
+                dy= -20;
             }
-            if (event.key == 'ArrowDown' && dy == 0) {
-                dx = 0;
-                dy = 20;
+            if (event.key== 'ArrowDown' && dy== 0) {
+                dx= 0;
+                dy= 20;
             }
-            if (event.key == 'ArrowLeft' && dx == 0) {
-                dx = -20;
-                dy = 0;
+            if (event.key== 'ArrowLeft' && dx== 0) {
+                dx= -20;
+                dy= 0;
             }
-            if (event.key == 'ArrowRight' && dx == 0) {
-                dx = 20;
-                dy = 0;
+            if (event.key== 'ArrowRight' && dx== 0) {
+                dx= 20;
+                dy= 0;
             }
         });
-
-        // Draw initial snake
         drawSnake();
     </script>
 </body>
